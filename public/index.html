@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Watch a simulated drive-through, change its kitchen staff and find out what keeps the line short.">
+  <meta name="theme-color" content="#dfeade">
+  <title>Drive-Through Service Simulation</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header>
+    <a class="logo" href="#/watch"><img src="icon.svg" alt="" width="32" height="32">Drive-Through</a>
+    <nav aria-label="Pages"><a href="#/watch">Watch</a><a href="#/compare">Compare</a><a href="#/staffing">Best staffing</a></nav>
+    <div class="tools"><button id="openSettings" class="plain">Settings</button><button id="openAbout" class="plain">About</button></div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+
+  <dialog id="settings" aria-labelledby="sTitle">
+    <form method="dialog" novalidate>
+      <h2 id="sTitle">Settings</h2>
+      <p>These apply to all three pages. The starting values are assumptions.</p>
+      <div id="fields"></div>
+      <p id="sError" class="error" role="alert"></p>
+      <div class="row"><button type="button" id="reset" class="soft">Use the starting values</button><button type="submit" class="main">Apply</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="about" aria-labelledby="aTitle">
+    <h2 id="aTitle">About this simulation</h2>
+    <p>Every car is simulated from arrival to leaving. The restaurant, its customers and all times are invented. The starting times are assumptions, because the original project did not record its own.</p>
+    <p>Cars stay in one lane and nobody gives up waiting. The kitchen starts an order after payment, and each cook makes one order at a time.</p>
+    <p>Improved version, built in 2026. The original, an Undergraduate group project completed in April 2026, is no longer available.</p>
+    <p><a href="https://github.com/Scarlet-Rave/Drive-Through-Service-Simulation">See the code on GitHub</a></p>
+    <div class="row"><button class="main" id="closeAbout" autofocus>Close</button></div>
+  </dialog>
+  <noscript><p class="notice">This simulation needs JavaScript.</p></noscript>
+</body>
+</html>
