@@ -2,6 +2,12 @@
 
 **Drive-Through Service Simulation shows every car at a drive-through restaurant, compares two restaurants with the same customers, and finds how many kitchen staff are needed.**
 
+### [Open the live website](https://drive-through-service-simulation.vercel.app/)
+
+No installation or account is required.
+
+The restaurant opens at the start of the lunch rush, with one person in the kitchen. Add kitchen staff and watch the line get shorter.
+
 > Improved version, built in 2026. The original, an Undergraduate group project completed in April 2026, is no longer available.
 
 ## Screenshots
