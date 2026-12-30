@@ -24,7 +24,7 @@ from main import app  # noqa: E402
 
 CHANNEL, BASE = os.environ.get("CHANNEL", "chrome"), os.environ.get("BASE")
 OUT, KEY = ROOT / "test-output" / CHANNEL, "drive-through-v1"
-SIZES = [(360, 640), (390, 844), (768, 1024), (844, 390), (1024, 600), (1280, 720), (1440, 900), (1920, 1080), (2560, 1391)]
+SIZES = [(320, 640), (360, 640), (390, 844), (768, 1024), (844, 390), (1024, 600), (1280, 720), (1440, 900), (1920, 1080), (2560, 1391)]
 READY = {"watch": ".car", "compare": ".answer table", "staffing": ".cell"}
 TESTS = {}
 
@@ -338,12 +338,13 @@ def fits(w, h):
             assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{name} scrolls sideways"
             cut = p.evaluate("""[...document.querySelectorAll('header a, header button, main b, main span:not(.sr), main p, main h2, main td, main th, main button, main output')].filter(e => { const r = e.getBoundingClientRect(); return r.width && !e.closest('.sr') && (r.left < -1 || r.right > innerWidth + 1 || e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline'); }).map(e => e.className + ' ' + e.textContent.slice(0, 40))""")
             assert not cut, f"{name}: {cut}"
+            assert p.locator(".logo").bounding_box()["height"] < 40, "the name wraps"
             small = p.evaluate("[...document.querySelectorAll('button, nav a')].filter(x => x.offsetParent && (x.getBoundingClientRect().height < 24 || x.getBoundingClientRect().width < 24)).map(x => x.textContent)")
             assert not small, small
             if name == "watch":
                 m, d = p.locator("#map").bounding_box(), p.locator(".dock").bounding_box()
                 assert m["y"] + m["height"] <= d["y"] + 1
-                if h >= 600:
+                if h >= 600 and w >= 360:
                     assert p.evaluate("document.documentElement.scrollHeight <= innerHeight + 1"), "the map does not fit"
         for button, dialog in (("#openSettings", "#settings"), ("#openAbout", "#about")):
             p.click(button)
