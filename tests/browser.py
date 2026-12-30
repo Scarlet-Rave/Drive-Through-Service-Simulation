@@ -301,7 +301,7 @@ def about_window_and_unknown_page(site):
     assert p.locator("nav [aria-current]").inner_text() == "Watch"
     p.click("#openAbout")
     text = p.inner_text("#about")
-    assert "are invented" in text and "an Undergraduate group project completed in April 2026, is no longer available" in text
+    assert "are invented" in text and "Based on an Undergraduate group project completed in April 2026." in text and "no longer available" not in text
     p.click("#closeAbout")
     go(p, "compare")
     go(p, "staffing")

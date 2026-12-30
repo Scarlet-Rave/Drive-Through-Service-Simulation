@@ -8,7 +8,7 @@ No installation or account is required.
 
 The restaurant opens at the start of the lunch rush, with one person in the kitchen. Add kitchen staff and watch the line get shorter.
 
-> Improved version, built in 2026. The original, an Undergraduate group project completed in April 2026, is no longer available.
+> Improved version, built in 2026. Based on an Undergraduate group project completed in April 2026.
 
 ## Screenshots
 
