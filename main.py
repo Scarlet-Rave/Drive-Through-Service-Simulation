@@ -2,6 +2,7 @@
 
 Run: uvicorn main:app --port 4810
 """
+import os
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -51,4 +52,6 @@ def staffing(request: StaffingRequest):
     return {"plans": staffing_plans(request.setup, request.services), "services": request.services}
 
 
-app.mount("/", StaticFiles(directory=Path(__file__).parent / "public", html=True), name="pages")
+# Vercel serves public/ itself, so Python only does it everywhere else.
+if not os.environ.get("VERCEL"):
+    app.mount("/", StaticFiles(directory=Path(__file__).parent / "public", html=True), name="pages")
