@@ -78,7 +78,7 @@ The new results are different, because the original did not record its arrival a
 
 ## Project structure
 
-| To change | Go to |
+| Section | File Location |
 | --- | --- |
 | Starting settings and limits | `drive_through/setup.py` |
 | How cars, windows and cooks behave | `drive_through/simulation.py` |
